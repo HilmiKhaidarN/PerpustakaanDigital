@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan Digital</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner">
+            <i class="fas fa-book-open"></i>
+            <p>Memuat Perpustakaan...</p>
+        </div>
+    </div>
+
+    <!-- Navigation Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-container">
+                <div class="brand-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>Perpustakaan</h2>
+                    <span>Digital</span>
+                </div>
+            </div>
+            <button id="sidebar-toggle" class="sidebar-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-content">
+            <!-- User Profile -->
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                    <h4 id="sidebar-user-name">User</h4>
+                    <p>Member</p>
+                </div>
+                <div class="user-actions">
+                    <button id="sidebar-logout" class="btn-logout-sidebar" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <div class="nav-menu-sidebar">
+                <div class="nav-section">
+                    <h5 class="nav-section-title">Menu Utama</h5>
+                    <ul class="nav-list">
+                        <li>
+                            <a href="#" data-page="dashboard" data-tooltip="Dashboard" class="nav-item active">
+                                <div class="nav-icon">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                <span class="nav-text">Dashboard</span>
+                                <div class="nav-indicator"></div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" data-page="catalog" data-tooltip="Katalog Buku" class="nav-item">
+                                <div class="nav-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <span class="nav-text">Katalog Buku</span>
+                                <div class="nav-indicator"></div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" data-page="favorites" data-tooltip="Favorit" class="nav-item">
+                                <div class="nav-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <span class="nav-text">Favorit</span>
+                                <div class="nav-badge" id="favorites-count">0</div>
+                                <div class="nav-indicator"></div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h5 class="nav-section-title">Koleksi</h5>
+                    <ul class="nav-list">
+                        <li>
+                            <a href="#" data-page="lists" data-tooltip="Daftar Baca" class="nav-item">
+                                <div class="nav-icon">
+                                    <i class="fas fa-list"></i>
+                                </div>
+                                <span class="nav-text">Daftar Baca</span>
+                                <div class="nav-badge" id="lists-count">0</div>
+                                <div class="nav-indicator"></div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" data-page="stats" data-tooltip="Statistik" class="nav-item">
+                                <div class="nav-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <span class="nav-text">Statistik</span>
+                                <div class="nav-indicator"></div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h5 class="nav-section-title">Lainnya</h5>
+                    <ul class="nav-list">
+                        <li>
+                            <a href="#" data-page="settings" data-tooltip="Pengaturan" class="nav-item">
+                                <div class="nav-icon">
+                                    <i class="fas fa-cog"></i>
+                                </div>
+                                <span class="nav-text">Pengaturan</span>
+                                <div class="nav-indicator"></div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h5 class="nav-section-title">Aksi Cepat</h5>
+                <div class="quick-buttons">
+                    <button class="quick-btn" id="quick-search" data-tooltip="Cari Buku" title="Pencarian Cepat">
+                        <i class="fas fa-search"></i>
+                        <span>Cari Buku</span>
+                    </button>
+                    <button class="quick-btn" id="quick-add-list" data-tooltip="Buat Daftar" title="Buat Daftar Baru">
+                        <i class="fas fa-plus"></i>
+                        <span>Buat Daftar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <div class="reading-progress-mini">
+                <div class="progress-info">
+                    <span class="progress-label">Target Tahun Ini</span>
+                    <div class="progress-bar-mini">
+                        <div id="sidebar-progress-fill" class="progress-fill-mini"></div>
+                    </div>
+                    <span class="progress-text" id="sidebar-progress-text">0/12 buku</span>
+                </div>
+            </div>
+            <div class="app-version">
+                <span>v1.0.0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Top Header Bar -->
+    <header id="topbar" class="topbar">
+        <div class="topbar-left">
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="page-title">
+                <h1 id="current-page-title">Dashboard</h1>
+                <p id="current-page-subtitle">Selamat datang di Perpustakaan Digital</p>
+            </div>
+        </div>
+        
+        <div class="topbar-right">
+            <!-- Search Bar -->
+            <div class="topbar-search">
+                <div class="search-input-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="global-search" placeholder="Cari buku, penulis, atau topik...">
+                    <button id="search-voice" class="voice-search-btn" title="Pencarian Suara">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="topbar-notifications">
+                <button class="notification-btn" id="notifications-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notification-count">3</span>
+                </button>
+                <div class="notifications-dropdown" id="notifications-dropdown">
+                    <div class="notifications-header">
+                        <h4>Notifikasi</h4>
+                        <button class="mark-all-read">Tandai Semua Dibaca</button>
+                    </div>
+                    <div class="notifications-list">
+                        <div class="notification-item unread">
+                            <i class="fas fa-book text-primary"></i>
+                            <div class="notification-content">
+                                <p>Buku baru tersedia: "JavaScript Advanced"</p>
+                                <span class="notification-time">2 jam lalu</span>
+                            </div>
+                        </div>
+                        <div class="notification-item unread">
+                            <i class="fas fa-target text-success"></i>
+                            <div class="notification-content">
+                                <p>Selamat! Target baca bulan ini tercapai</p>
+                                <span class="notification-time">1 hari lalu</span>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <i class="fas fa-heart text-danger"></i>
+                            <div class="notification-content">
+                                <p>5 buku baru ditambahkan ke favorit</p>
+                                <span class="notification-time">3 hari lalu</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="notifications-footer">
+                        <a href="#" class="view-all-notifications">Lihat Semua</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theme Toggle -->
+            <div class="theme-toggle-container">
+                <button id="theme-toggle" class="theme-toggle" title="Ganti Tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+
+            <!-- User Menu -->
+            <div class="user-menu">
+                <button class="user-menu-btn" id="user-menu-btn">
+                    <div class="user-avatar-small">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <span id="topbar-user-name">User</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="user-dropdown" id="user-dropdown">
+                    <div class="user-dropdown-header">
+                        <div class="user-avatar-large">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="user-details">
+                            <h4 id="dropdown-user-name">User</h4>
+                            <p id="dropdown-user-email">user@example.com</p>
+                        </div>
+                    </div>
+                    <div class="user-dropdown-menu">
+                        <a href="#" data-page="settings" class="dropdown-item">
+                            <i class="fas fa-cog"></i>
+                            <span>Pengaturan</span>
+                        </a>
+                        <a href="#" data-page="stats" class="dropdown-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Statistik Saya</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" id="topbar-logout" class="dropdown-item text-danger">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Overlay -->
+    <div id="mobile-overlay" class="mobile-overlay"></div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
+        <!-- Auth Pages -->
+        <div id="auth-container" class="auth-container">
+            <!-- Login Page -->
+            <div id="login-page" class="auth-page active">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-book-open"></i>
+                        <h1>Perpustakaan Digital</h1>
+                        <p>Masuk ke akun Anda</p>
+                    </div>
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="login-email">
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </label>
+                            <input type="email" id="login-email" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <input type="password" id="login-password" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Masuk
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Belum punya akun? <a href="#" id="show-register">Daftar di sini</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Register Page -->
+            <div id="register-page" class="auth-page">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-user-plus"></i>
+                        <h1>Daftar Akun</h1>
+                        <p>Buat akun baru Anda</p>
+                    </div>
+                    <form id="register-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="register-name">
+                                <i class="fas fa-user"></i>
+                                Nama Lengkap
+                            </label>
+                            <input type="text" id="register-name" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </label>
+                            <input type="email" id="register-email" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <input type="password" id="register-password" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm">
+                                <i class="fas fa-lock"></i>
+                                Konfirmasi Password
+                            </label>
+                            <input type="password" id="register-confirm" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-user-plus"></i>
+                            Daftar
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Sudah punya akun? <a href="#" id="show-login">Masuk di sini</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Pages -->
+        <div id="app-container" class="app-container hidden">
+            <!-- Dashboard -->
+            <div id="dashboard-page" class="page active">
+                <div class="page-header">
+                    <h1><i class="fas fa-home"></i> Dashboard</h1>
+                    <p>Selamat datang di Perpustakaan Digital</p>
+                </div>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-book"></i>
+                        <div class="stat-info">
+                            <h3 id="total-books">0</h3>
+                            <p>Total Buku</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-heart"></i>
+                        <div class="stat-info">
+                            <h3 id="favorite-count">0</h3>
+                            <p>Buku Favorit</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-search"></i>
+                        <div class="stat-info">
+                            <h3 id="search-count">0</h3>
+                            <p>Pencarian</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="recent-books">
+                    <h2><i class="fas fa-clock"></i> Buku Terbaru</h2>
+                    <div id="recent-books-grid" class="books-grid">
+                        <!-- Recent books will be loaded here -->
+                    </div>
+                </div>
+                <div class="reading-history">
+                    <h2><i class="fas fa-history"></i> Riwayat Baca</h2>
+                    <div id="reading-history-grid" class="books-grid">
+                        <!-- Reading history will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Catalog -->
+            <div id="catalog-page" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-search"></i> Katalog Buku</h1>
+                    <div class="search-container">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="search-input" placeholder="Cari buku, penulis, atau topik...">
+                            <button id="search-btn" class="search-btn">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="search-filters">
+                            <div class="filter-group">
+                                <label>Kategori:</label>
+                                <select id="category-filter">
+                                    <option value="">Semua Kategori</option>
+                                    <option value="fiction">Fiksi</option>
+                                    <option value="science">Sains</option>
+                                    <option value="history">Sejarah</option>
+                                    <option value="biography">Biografi</option>
+                                    <option value="technology">Teknologi</option>
+                                    <option value="business">Bisnis</option>
+                                    <option value="education">Pendidikan</option>
+                                    <option value="health">Kesehatan</option>
+                                    <option value="art">Seni</option>
+                                    <option value="philosophy">Filsafat</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Sumber:</label>
+                                <select id="source-filter">
+                                    <option value="">Semua Sumber</option>
+                                    <option value="Open Library">Open Library</option>
+                                    <option value="Google Books">Google Books</option>
+                                    <option value="Project Gutenberg">Project Gutenberg</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Urutkan:</label>
+                                <select id="sort-filter">
+                                    <option value="relevance">Relevansi</option>
+                                    <option value="title">Judul A-Z</option>
+                                    <option value="year">Tahun Terbaru</option>
+                                    <option value="author">Penulis A-Z</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="search-results" class="search-results">
+                    <div class="results-info">
+                        <span id="results-count">0 hasil ditemukan</span>
+                        <div class="view-toggle">
+                            <button id="grid-view" class="view-btn active" title="Tampilan Grid">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button id="list-view" class="view-btn" title="Tampilan List">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="books-grid" class="books-grid">
+                        <!-- Books will be loaded here -->
+                    </div>
+                    <div id="load-more-container" class="load-more-container hidden">
+                        <button id="load-more-btn" class="btn-secondary">
+                            <i class="fas fa-plus"></i>
+                            Muat Lebih Banyak
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Favorites -->
+            <div id="favorites-page" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-heart"></i> Buku Favorit</h1>
+                    <p>Koleksi buku favorit Anda</p>
+                </div>
+                <div id="favorites-grid" class="books-grid">
+                    <!-- Favorite books will be loaded here -->
+                </div>
+                <div id="empty-favorites" class="empty-state hidden">
+                    <i class="fas fa-heart-broken"></i>
+                    <h3>Belum Ada Buku Favorit</h3>
+                    <p>Mulai tambahkan buku ke favorit dari katalog</p>
+                    <button class="btn-primary" data-page="catalog">
+                        <i class="fas fa-search"></i>
+                        Jelajahi Katalog
+                    </button>
+                </div>
+            </div>
+
+            <!-- Reading Lists -->
+            <div id="lists-page" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-list"></i> Daftar Baca</h1>
+                    <div class="page-actions">
+                        <button id="create-list-btn" class="btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Buat Daftar Baru
+                        </button>
+                    </div>
+                </div>
+                <div id="reading-lists" class="reading-lists">
+                    <!-- Reading lists will be loaded here -->
+                </div>
+                <div id="empty-lists" class="empty-state hidden">
+                    <i class="fas fa-list-alt"></i>
+                    <h3>Belum Ada Daftar Baca</h3>
+                    <p>Buat daftar baca untuk mengorganisir buku Anda</p>
+                    <button id="create-first-list" class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Buat Daftar Pertama
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div id="stats-page" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-chart-bar"></i> Statistik Baca</h1>
+                    <p>Analisis kebiasaan membaca Anda</p>
+                </div>
+                
+                <!-- Reading Goals -->
+                <div class="reading-goals">
+                    <h2><i class="fas fa-target"></i> Target Baca</h2>
+                    <div class="goal-cards">
+                        <div class="goal-card">
+                            <div class="goal-header">
+                                <h3>Target Tahun Ini</h3>
+                                <button id="edit-goal-btn" class="btn-icon">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="goal-number">
+                                    <span id="books-read">0</span>
+                                    <span>/</span>
+                                    <span id="books-goal">12</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="goal-progress-fill" class="progress-fill"></div>
+                                </div>
+                                <p id="goal-status">0% tercapai</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reading Statistics -->
+                <div class="reading-stats">
+                    <h2><i class="fas fa-analytics"></i> Statistik Detail</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-book"></i>
+                            <div class="stat-info">
+                                <h3 id="total-books-read">0</h3>
+                                <p>Total Buku Dibaca</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-clock"></i>
+                            <div class="stat-info">
+                                <h3 id="total-reading-time">0</h3>
+                                <p>Total Waktu Baca</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-calendar"></i>
+                            <div class="stat-info">
+                                <h3 id="reading-streak">0</h3>
+                                <p>Hari Berturut-turut</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-star"></i>
+                            <div class="stat-info">
+                                <h3 id="avg-rating">0.0</h3>
+                                <p>Rating Rata-rata</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reading Chart -->
+                <div class="reading-chart">
+                    <h2><i class="fas fa-chart-line"></i> Grafik Membaca</h2>
+                    <div id="reading-chart-container" class="chart-container">
+                        <canvas id="reading-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div id="settings-page" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-cog"></i> Pengaturan</h1>
+                    <p>Kustomisasi pengalaman perpustakaan Anda</p>
+                </div>
+
+                <div class="settings-sections">
+                    <!-- Theme Settings -->
+                    <div class="settings-section">
+                        <h3><i class="fas fa-palette"></i> Tema</h3>
+                        <div class="setting-item">
+                            <label>Mode Tema</label>
+                            <div class="theme-selector">
+                                <button class="theme-option active" data-theme="dark">
+                                    <i class="fas fa-moon"></i>
+                                    <span>Gelap</span>
+                                </button>
+                                <button class="theme-option" data-theme="light">
+                                    <i class="fas fa-sun"></i>
+                                    <span>Terang</span>
+                                </button>
+                                <button class="theme-option" data-theme="auto">
+                                    <i class="fas fa-adjust"></i>
+                                    <span>Otomatis</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reading Settings -->
+                    <div class="settings-section">
+                        <h3><i class="fas fa-book-open"></i> Pengaturan Baca</h3>
+                        <div class="setting-item">
+                            <label>Target Baca Tahunan</label>
+                            <input type="number" id="yearly-goal" min="1" max="365" value="12">
+                        </div>
+                        <div class="setting-item">
+                            <label>Notifikasi Baca Harian</label>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="daily-reminder">
+                                <span class="slider"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="settings-section">
+                        <h3><i class="fas fa-database"></i> Manajemen Data</h3>
+                        <div class="setting-item">
+                            <label>Backup & Restore</label>
+                            <div class="data-actions">
+                                <button id="export-data-btn" class="btn-secondary">
+                                    <i class="fas fa-download"></i>
+                                    Export Data
+                                </button>
+                                <button id="import-data-btn" class="btn-secondary">
+                                    <i class="fas fa-upload"></i>
+                                    Import Data
+                                </button>
+                                <input type="file" id="import-file" accept=".json" style="display: none;">
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <label>Reset Data</label>
+                            <button id="clear-data-btn" class="btn-danger">
+                                <i class="fas fa-trash"></i>
+                                Hapus Semua Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Book Detail Modal -->
+    <div id="book-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title"></h2>
+                <button id="close-modal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="book-detail">
+                    <div class="book-cover">
+                        <img id="modal-cover" src="" alt="Book Cover">
+                    </div>
+                    <div class="book-info">
+                        <h3 id="modal-book-title"></h3>
+                        <p class="book-author" id="modal-author"></p>
+                        <p class="book-year" id="modal-year"></p>
+                        <div class="book-description">
+                            <h4>Deskripsi</h4>
+                            <p id="modal-description"></p>
+                        </div>
+                        <div class="book-actions">
+                            <button id="read-book" class="btn-primary">
+                                <i class="fas fa-book-open"></i>
+                                <span>Baca Buku</span>
+                            </button>
+                            <button id="review-book" class="btn-secondary">
+                                <i class="fas fa-star"></i>
+                                <span>Beri Review</span>
+                            </button>
+                            <button id="add-to-list" class="btn-secondary">
+                                <i class="fas fa-plus"></i>
+                                <span>Tambah ke Daftar</span>
+                            </button>
+                            <button id="toggle-favorite" class="btn-favorite">
+                                <i class="fas fa-heart"></i>
+                                <span>Tambah ke Favorit</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Book Reader Modal -->
+    <div id="reader-modal" class="modal reader-modal">
+        <div class="reader-container">
+            <!-- Reader Header -->
+            <div class="reader-header">
+                <div class="reader-title">
+                    <h2 id="reader-book-title"></h2>
+                    <p id="reader-book-author"></p>
+                </div>
+                <div class="reader-controls">
+                    <button id="reader-settings" class="reader-btn" title="Pengaturan">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button id="reader-fullscreen" class="reader-btn" title="Layar Penuh">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    <button id="close-reader" class="reader-btn" title="Tutup">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Reader Content -->
+            <div class="reader-content">
+                <div class="reader-sidebar">
+                    <div class="reader-tabs">
+                        <button class="reader-tab active" data-tab="chapters">
+                            <i class="fas fa-list"></i>
+                            <span>Daftar Isi</span>
+                        </button>
+                        <button class="reader-tab" data-tab="bookmarks">
+                            <i class="fas fa-bookmark"></i>
+                            <span>Bookmark</span>
+                        </button>
+                        <button class="reader-tab" data-tab="notes">
+                            <i class="fas fa-sticky-note"></i>
+                            <span>Catatan</span>
+                        </button>
+                    </div>
+                    
+                    <div class="reader-tab-content">
+                        <div id="chapters-tab" class="tab-panel active">
+                            <div class="chapter-list">
+                                <!-- Chapters will be loaded here -->
+                            </div>
+                        </div>
+                        <div id="bookmarks-tab" class="tab-panel">
+                            <div class="bookmark-list">
+                                <div class="empty-state">
+                                    <i class="fas fa-bookmark"></i>
+                                    <p>Belum ada bookmark</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="notes-tab" class="tab-panel">
+                            <div class="notes-list">
+                                <div class="empty-state">
+                                    <i class="fas fa-sticky-note"></i>
+                                    <p>Belum ada catatan</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reader-main">
+                    <div class="reader-page">
+                        <div id="reader-text" class="reader-text">
+                            <!-- Book content will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Reader Navigation -->
+                    <div class="reader-navigation">
+                        <button id="prev-page" class="nav-btn" title="Halaman Sebelumnya">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="page-info">
+                            <span id="current-page">1</span>
+                            <span>/</span>
+                            <span id="total-pages">1</span>
+                        </div>
+                        <button id="next-page" class="nav-btn" title="Halaman Selanjutnya">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reader Progress Bar -->
+            <div class="reader-progress">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="progress-info">
+                    <span id="reading-progress">0%</span>
+                    <span id="reading-time">0 menit</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="review-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-star"></i> Beri Review</h2>
+                <button id="close-review-modal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="review-form">
+                    <div class="book-preview">
+                        <img id="review-book-cover" src="" alt="Book Cover">
+                        <div class="book-info">
+                            <h3 id="review-book-title"></h3>
+                            <p id="review-book-author"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-section">
+                        <label>Rating Anda:</label>
+                        <div class="star-rating">
+                            <i class="fas fa-star" data-rating="1"></i>
+                            <i class="fas fa-star" data-rating="2"></i>
+                            <i class="fas fa-star" data-rating="3"></i>
+                            <i class="fas fa-star" data-rating="4"></i>
+                            <i class="fas fa-star" data-rating="5"></i>
+                        </div>
+                        <span id="rating-text">Pilih rating</span>
+                    </div>
+                    
+                    <div class="review-section">
+                        <label for="review-text">Review Anda:</label>
+                        <textarea id="review-text" placeholder="Tulis review Anda tentang buku ini..." rows="5"></textarea>
+                    </div>
+                    
+                    <div class="review-actions">
+                        <button id="save-review" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            Simpan Review
+                        </button>
+                        <button id="cancel-review" class="btn-secondary">
+                            Batal
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create List Modal -->
+    <div id="create-list-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus"></i> Buat Daftar Baca</h2>
+                <button id="close-create-list-modal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="create-list-form" class="create-list-form">
+                    <div class="form-group">
+                        <label for="list-name">Nama Daftar:</label>
+                        <input type="text" id="list-name" placeholder="Contoh: Buku Favorit 2024" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="list-description">Deskripsi (opsional):</label>
+                        <textarea id="list-description" placeholder="Deskripsi singkat tentang daftar ini..." rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Ikon Daftar:</label>
+                        <div class="icon-selector">
+                            <button type="button" class="icon-option active" data-icon="fas fa-list">
+                                <i class="fas fa-list"></i>
+                            </button>
+                            <button type="button" class="icon-option" data-icon="fas fa-heart">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button type="button" class="icon-option" data-icon="fas fa-star">
+                                <i class="fas fa-star"></i>
+                            </button>
+                            <button type="button" class="icon-option" data-icon="fas fa-bookmark">
+                                <i class="fas fa-bookmark"></i>
+                            </button>
+                            <button type="button" class="icon-option" data-icon="fas fa-graduation-cap">
+                                <i class="fas fa-graduation-cap"></i>
+                            </button>
+                            <button type="button" class="icon-option" data-icon="fas fa-lightbulb">
+                                <i class="fas fa-lightbulb"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            Buat Daftar
+                        </button>
+                        <button type="button" id="cancel-create-list" class="btn-secondary">
+                            Batal
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to List Modal -->
+    <div id="add-to-list-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus"></i> Tambah ke Daftar</h2>
+                <button id="close-add-to-list-modal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="add-to-list-content">
+                    <div class="book-preview">
+                        <img id="add-book-cover" src="" alt="Book Cover">
+                        <div class="book-info">
+                            <h3 id="add-book-title"></h3>
+                            <p id="add-book-author"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="lists-selection">
+                        <h4>Pilih Daftar:</h4>
+                        <div id="available-lists" class="available-lists">
+                            <!-- Lists will be loaded here -->
+                        </div>
+                        
+                        <button id="create-new-list-from-add" class="btn-secondary">
+                            <i class="fas fa-plus"></i>
+                            Buat Daftar Baru
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Goal Setting Modal -->
+    <div id="goal-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-target"></i> Atur Target Baca</h2>
+                <button id="close-goal-modal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="goal-form" class="goal-form">
+                    <div class="form-group">
+                        <label for="goal-books">Target Buku per Tahun:</label>
+                        <input type="number" id="goal-books" min="1" max="365" value="12" required>
+                        <small>Berapa buku yang ingin Anda baca tahun ini?</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="goal-pages">Target Halaman per Hari (opsional):</label>
+                        <input type="number" id="goal-pages" min="1" max="1000" placeholder="50">
+                        <small>Target halaman yang ingin dibaca setiap hari</small>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            Simpan Target
+                        </button>
+                        <button type="button" id="cancel-goal" class="btn-secondary">
+                            Batal
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reader Settings Panel -->
+    <div id="reader-settings-panel" class="settings-panel hidden">
+        <div class="settings-content">
+            <h3><i class="fas fa-cog"></i> Pengaturan Pembaca</h3>
+            
+            <div class="setting-group">
+                <label>Ukuran Font</label>
+                <div class="font-size-controls">
+                    <button id="decrease-font" class="setting-btn">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <span id="font-size-display">16px</span>
+                    <button id="increase-font" class="setting-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="setting-group">
+                <label>Tema Pembaca</label>
+                <div class="theme-options">
+                    <button class="theme-btn active" data-theme="dark">
+                        <div class="theme-preview dark-theme"></div>
+                        <span>Gelap</span>
+                    </button>
+                    <button class="theme-btn" data-theme="light">
+                        <div class="theme-preview light-theme"></div>
+                        <span>Terang</span>
+                    </button>
+                    <button class="theme-btn" data-theme="sepia">
+                        <div class="theme-preview sepia-theme"></div>
+                        <span>Sepia</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="setting-group">
+                <label>Lebar Kolom</label>
+                <input type="range" id="column-width" min="60" max="100" value="80">
+            </div>
+            
+            <div class="setting-group">
+                <label>Tinggi Baris</label>
+                <input type="range" id="line-height" min="1.2" max="2.0" step="0.1" value="1.6">
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/reader.js"></script>
+    <script src="js/features.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
